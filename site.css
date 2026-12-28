@@ -88,7 +88,6 @@ h2 { font-size: clamp(28px, 2.65vw, 44px); text-align: center; letter-spacing: -
 .benchmark td:nth-child(2) { font-weight: 700; }
 .benchmark th small { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; font-weight: 400; }
 .benchmark .workhorse { color: #114ecc; background: #dfebff; font-weight: 650; }
-.workhorse th span { display: inline-block; margin-left: 10px; font-size: 12px; font-weight: 500; }
 .score-source { display: flex; align-items: center; gap: 5px; width: fit-content; margin-left: auto; color: var(--muted); font-size: 13px; padding-block: 6px; }
 .score-source:hover { color: var(--blue); }
 .systems h3 { font-size: 22px; }
@@ -216,7 +215,6 @@ dialog small { display: block; color: var(--muted); }
   .benchmark thead th { font-size: clamp(11px, 3vw, 14px); white-space: nowrap; }
   .benchmark th:first-child { width: 31%; padding-left: 5px; }
   .benchmark th small { font-size: clamp(10px, 2.7vw, 13px); }
-  .workhorse th span { display: block; margin: 2px 0 0; font-size: 11px; }
   .score-source { font-size: 12px; }
   .systems { grid-template-columns: 1fr; gap: 24px; margin: 34px 0; }
   .systems article { display: grid; grid-template-columns: 32px 1fr; gap: 8px 12px; }
