@@ -81,44 +81,17 @@ h2 { font-size: clamp(28px, 2.65vw, 44px); text-align: center; letter-spacing: -
 .demo { background: linear-gradient(white 75%, #f2f7ff); }
 .benchmark .wrap, .platforms .wrap { max-width: 1020px; }
 .subtitle { margin: 14px auto 0; text-align: center; color: var(--muted); line-height: 1.7; text-wrap: balance; }
-.score-panel {
-  margin-top: 38px; display: grid; grid-template-columns: 40% 1fr; align-items: center;
-  background: white; padding: clamp(26px, 4vw, 56px); border-radius: 20px;
-  font-variant-numeric: tabular-nums;
-}
-.score-overview { padding-right: 11%; }
-.score-overview h3 { font-size: 19px; }
-.score-overview p { font-size: 15px; color: var(--muted); line-height: 1.75; }
-.score-overview .big-score { margin: 16px 0 8px; font-size: 19px; }
-.big-score strong { font: bold clamp(56px, 5.4vw, 82px)/1 Arial, sans-serif; color: var(--blue); letter-spacing: -.05em; }
-.score-overview p:last-child { margin-top: 18px; color: var(--ink); }
-.score-plot { padding-left: 9%; border-left: 1px solid var(--line); }
-.legend { display: flex; gap: 20px; color: var(--muted); font-size: 14px; }
-.legend span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; }
-.legend span:first-child::before, .pair i { background: var(--blue); }
-.legend span:last-child::before, .pair div:last-of-type i { background: #aec5eb; }
-.pair { display: grid; grid-template-columns: 5.2em 1fr; margin-top: 19px; align-items: center; gap: 3px; }
-.pair h4 { margin: 0; grid-row: span 2; font-weight: 600; }
-.pair div { display: flex; gap: 9px; align-items: center; font: bold 15px/1.4 Arial,sans-serif; color: var(--blue); }
-.pair div:last-of-type { color: var(--muted); font-weight: 400; }
-.pair i { height: 10px; width: calc((100% - 54px) * var(--fraction)); border-radius: 6px; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.bench-note { margin-top: 18px; line-height: 1.8; color: var(--muted); font-size: 15px; }
-.method { border-color: #d6e1f1; }
-.method summary { padding: 16px 0; font-size: 16px; color: #1055da; }
-.method p { font-size: 15px; margin: 0 0 12px; }
-.public-scores { margin-top: 42px; }
-.public-scores h3, .systems h3 { font-size: 22px; }
-.public-scores .bench-note { margin-top: 10px; }
-.benchmark table { margin: 20px 0 16px; font-size: 16px; font-variant-numeric: tabular-nums; }
-.benchmark :is(th,td) { padding: 14px 6px; border-color: #d6e1f1; background: none; text-align: right; }
-.benchmark thead th { font-size: 14px; color: var(--muted); font-weight: 500; }
-.benchmark th:first-child { width: 38%; text-align: left; }
+.benchmark table { margin: 32px 0 12px; font-size: 17px; font-variant-numeric: tabular-nums; }
+.benchmark :is(th,td) { padding: 15px 12px; border-color: #d6e1f1; background: none; text-align: right; }
+.benchmark thead th { font-size: 15px; color: var(--muted); font-weight: 500; }
+.benchmark th:first-child { width: 35%; text-align: left; }
 .benchmark td:nth-child(2) { font-weight: 700; }
-.benchmark th small { margin-left: 12px; font-weight: 400; color: var(--muted); }
-.text-link { display: inline-flex; align-items: center; gap: 6px; color: #1055da; font-size: 15px; text-decoration: none; padding-block: 5px; }
-.text-link:hover { text-decoration: underline; }
-.method .text-link { margin-bottom: 18px; }
+.benchmark th small { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; font-weight: 400; }
+.benchmark .workhorse { color: #114ecc; background: #dfebff; font-weight: 650; }
+.workhorse th span { display: inline-block; margin-left: 10px; font-size: 12px; font-weight: 500; }
+.score-source { display: flex; align-items: center; gap: 5px; width: fit-content; margin-left: auto; color: var(--muted); font-size: 13px; padding-block: 6px; }
+.score-source:hover { color: var(--blue); }
+.systems h3 { font-size: 22px; }
 .platforms { text-align: center; padding-top: 42px; }
 .systems { display: grid; grid-template-columns: repeat(3,1fr); gap: 5%; margin: 44px 0; text-align: left; }
 .systems svg { height: 34px; width: 34px; color: var(--blue); stroke-width: 1.65; }
@@ -206,7 +179,6 @@ dialog small { display: block; color: var(--muted); }
   .actions .button { padding: 0 1.2em; min-height: 2.95em; }
   .features p { font-size: 14px; }
   .features article { padding-inline: 5%; }
-  .score-plot { padding-left: 7%; }
   .systems h3 { font-size: 20px; }
   .systems p { font-size: 15px; }
   .conversation, .result { padding: 26px 22px; }
@@ -239,17 +211,13 @@ dialog small { display: block; color: var(--muted); }
   .features p { line-height: 1.65; }
   .benchmark h2 { font-size: clamp(22px, 5.65vw, 29px); text-wrap: balance; }
   .subtitle { font-size: 14px; }
-  .score-panel { display: block; margin-top: 24px; padding: 24px 6%; }
-  .score-overview { padding: 0; text-align: center; }
-  .score-overview p, .bench-note, .method p { font-size: 14px; }
-  .score-plot { margin-top: 20px; padding: 20px 0 0; border: none; border-top: 1px solid var(--line); }
-  .pair { font-size: 14px; grid-template-columns: 4.6em 1fr; margin-top: 14px; }
-  .pair div { font-size: 14px; gap: 6px; }
-  .pair i { height: 8px; }
-  .benchmark :is(th,td) { padding: 12px 1px; font-size: clamp(12px, 3.4vw, 15px); }
+  .benchmark table { margin-top: 22px; }
+  .benchmark :is(th,td) { padding: 12px 3px; font-size: clamp(12px, 3.45vw, 16px); }
   .benchmark thead th { font-size: clamp(11px, 3vw, 14px); white-space: nowrap; }
-  .benchmark th:first-child { width: 31%; }
-  .benchmark th small { display: block; margin: 3px 0 0; font-size: 12px; }
+  .benchmark th:first-child { width: 31%; padding-left: 5px; }
+  .benchmark th small { font-size: clamp(10px, 2.7vw, 13px); }
+  .workhorse th span { display: block; margin: 2px 0 0; font-size: 11px; }
+  .score-source { font-size: 12px; }
   .systems { grid-template-columns: 1fr; gap: 24px; margin: 34px 0; }
   .systems article { display: grid; grid-template-columns: 32px 1fr; gap: 8px 12px; }
   .systems svg { width: 28px; height: 28px; }
@@ -272,6 +240,9 @@ dialog small { display: block; color: var(--muted); }
   dialog { padding: 26px; font-size: 15px; }
 }
 @media (max-width: 365px) {
+  .benchmark :is(th,td) { padding-inline: 1px; }
+  .benchmark th small { white-space: nowrap; }
+  .benchmark .wrap { width: 94%; }
   .brand { font-size: 19px; }
   .github-link { padding: 7px 10px; }
   .actions .button { padding-inline: 1em; }

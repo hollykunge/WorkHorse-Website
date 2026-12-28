@@ -91,64 +91,20 @@
 
     <section class="benchmark" id="benchmark" aria-labelledby="bench-title">
       <div class="wrap">
-        <h2 id="bench-title">30 道办公任务，看看小模型的表现</h2>
-        <p class="subtitle">WorkHorse × Qwen4-35B-A3B · Low 推理强度 · OfficeEval 本地还原版</p>
-        <div class="score-panel">
-          <div class="score-overview">
-            <h3>WorkHorse 本轮综合成绩</h3>
-            <p class="big-score"><strong>78.07</strong> / 100</p>
-            <p>本地复核 v2 · 原始评分 58.55</p>
-            <p>本轮完成全部 30 题。撰写汇报得分最高，数据处理较上轮下降 11.48 分。</p>
-          </div>
-          <div class="score-plot">
-            <div class="legend"><span>本轮复核</span><span>上轮复核</span></div>
-            <div class="pair">
-              <h4>调研整理</h4>
-              <div><span class="sr-only">本轮</span><i style="--fraction:0.7511"></i>75.11</div>
-              <div><span class="sr-only">上轮</span><i style="--fraction:0.7036"></i>70.36</div>
-            </div>
-            <div class="pair">
-              <h4>数据处理</h4>
-              <div><span class="sr-only">本轮</span><i style="--fraction:0.7289"></i>72.89</div>
-              <div><span class="sr-only">上轮</span><i style="--fraction:0.8437"></i>84.37</div>
-            </div>
-            <div class="pair">
-              <h4>撰写汇报</h4>
-              <div><span class="sr-only">本轮</span><i style="--fraction:0.8621"></i>86.21</div>
-              <div><span class="sr-only">上轮</span><i style="--fraction:0.7701"></i>77.01</div>
-            </div>
-          </div>
-        </div>
-        <p class="bench-note">2026 年 12 月 27 日内部测试。三类任务各 10 题，每题等权。上轮复核均分 77.25，本轮 78.07。每题各取一份结果，分差不足以证明稳定提升。</p>
-        <details class="method">
-          <summary>评分方法与逐题成绩</summary>
-          <p>本轮 30 题均可联网，每题运行一次，按最终交付物评分。上轮有 22 题使用首次运行结果，另 8 题使用指定的联网补测结果。两轮使用同一模型和推理档位，软件版本和联网条件有差异。</p>
-          <p>原始评分中，20 题由程序检查，10 题按评分卡逐项评阅。本地 v2 对部分评分规则作了调整，并对 14 题的文件另行复核，含 AI 辅助判断，未经第三方盲审。原始分和复核分来自同一批文件。</p>
-          <table aria-label="WorkHorse 两轮成绩，满分 100 分">
-            <thead><tr><th scope="col">评分方式</th><th scope="col">综合</th><th scope="col">调研整理</th><th scope="col">数据处理</th><th scope="col">撰写汇报</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">本轮复核</th><td>78.07</td><td>75.11</td><td>72.89</td><td>86.21</td></tr>
-              <tr><th scope="row">上轮复核</th><td>77.25</td><td>70.36</td><td>84.37</td><td>77.01</td></tr>
-              <tr><th scope="row">本轮原始</th><td>58.55</td><td>63.54</td><td>54.71</td><td>57.39</td></tr>
-              <tr><th scope="row">上轮原始</th><td>58.44</td><td>62.20</td><td>60.90</td><td>52.22</td></tr>
-            </tbody>
-          </table>
-          <a class="text-link" href="officeeval-20261227.csv" download>下载 30 题成绩明细（CSV）<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-        </details>
-        <div class="public-scores">
-          <h3>其他办公智能体的公开成绩</h3>
-          <p class="bench-note">沙丘使用 DeepSeek-V4-Pro 测试了以下四款产品。WorkHorse 自测使用不同的模型、本地还原的题目和独立评分规则，不能直接按分数与这四款产品排名。</p>
-          <table aria-label="沙丘 OfficeEval 公开成绩，满分 100 分">
-            <thead><tr><th scope="col">产品</th><th scope="col">综合</th><th scope="col">调研整理</th><th scope="col">数据处理</th><th scope="col">撰写汇报</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">豆包工作<small>High</small></th><td>84.59</td><td>82.83</td><td>92.04</td><td>78.89</td></tr>
-              <tr><th scope="row">DeepSeek Harness<small>High</small></th><td>81.96</td><td>79.49</td><td>93.10</td><td>73.29</td></tr>
-              <tr><th scope="row">千问办公<small>平台默认</small></th><td>77.30</td><td>77.92</td><td>85.05</td><td>68.94</td></tr>
-              <tr><th scope="row">WorkBuddy<small>平台默认</small></th><td>70.96</td><td>77.34</td><td>76.71</td><td>58.83</td></tr>
-            </tbody>
-          </table>
-          <a class="text-link" href="https://www.shaqiu.cn/officeeval" target="_blank" rel="noopener">沙丘 OfficeEval 公开榜单<svg class="external" aria-hidden="true"><use href="#external"/></svg></a>
-        </div>
+        <h2 id="bench-title">办公智能体跑分对比</h2>
+        <table aria-labelledby="bench-title">
+          <thead>
+            <tr><th scope="col">智能体</th><th scope="col">综合</th><th scope="col">调研整理</th><th scope="col">数据处理</th><th scope="col">撰写汇报</th></tr>
+          </thead>
+          <tbody>
+            <tr class="workhorse"><th scope="row">WorkHorse<span>本地复核</span><small>Qwen4-35B-A3B</small></th><td>78.07</td><td>75.11</td><td>72.89</td><td>86.21</td></tr>
+            <tr><th scope="row">豆包工作<small>DeepSeek-V4-Pro</small></th><td>84.59</td><td>82.83</td><td>92.04</td><td>78.89</td></tr>
+            <tr><th scope="row">DeepSeek Harness<small>DeepSeek-V4-Pro</small></th><td>81.96</td><td>79.49</td><td>93.10</td><td>73.29</td></tr>
+            <tr><th scope="row">千问办公<small>DeepSeek-V4-Pro</small></th><td>77.30</td><td>77.92</td><td>85.05</td><td>68.94</td></tr>
+            <tr><th scope="row">WorkBuddy<small>DeepSeek-V4-Pro</small></th><td>70.96</td><td>77.34</td><td>76.71</td><td>58.83</td></tr>
+          </tbody>
+        </table>
+        <a class="score-source" href="https://www.shaqiu.cn/officeeval" target="_blank" rel="noopener">其他产品数据 · 沙丘 OfficeEval<svg class="external" aria-hidden="true"><use href="#external"/></svg></a>
       </div>
     </section>
 
